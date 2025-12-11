@@ -1,0 +1,77 @@
+Phone_Book = {
+    "6567748933": "سوزن",
+    "2283748295": "عمر",
+    "2947566829": "خلود",
+    "4485673847": "منى",
+    "5395764839": "طلال",
+    "6547588933": "سمر",
+    "4319748295": "فهد",
+    "8346456829": "صقر",
+    "4485675647": "مطر",
+    "5397589839": "غدي",
+    "9475638475": "عماد",
+    "1958473658": "ليليانا"
+}
+
+# دالة التحقق من صحة الرقم
+def is_valid_number(number):
+    if len(number) != 10 or not number.isdigit():
+        return False 
+    return True 
+
+# دالة البحث عن الاسم باستخدام الرقم
+def find_name_by_number(phone_number):
+    if is_valid_number(phone_number):
+        if phone_number in Phone_Book:
+            return Phone_Book[phone_number]
+        else:
+            return None
+    else:
+        return 
+
+# دالة البحث عن الرقم باستخدام الاسم
+def find_number_by_name(name):
+    for number, owner in Phone_Book.items():
+        if owner == name:
+            return number
+    return None
+
+# دالة إضافة جهة اتصال جديدة
+def add_new_contact():
+    new_name = input("  اضافة اسم جديد -> ")
+    if not new_name:
+        print("خانة الاسم يجب ان لا تكون فارغة")
+        return
+
+    new_number = input("اضافة رقم جديد ->")
+    if not is_valid_number(new_number):
+        print("الرقم غير صالح")
+        return
+
+    if new_number in Phone_Book:
+        print("هذا الرقم موجود")
+        return
+
+    if find_number_by_name(new_name):
+        print("هذا الاسم موجود")
+        return
+
+    Phone_Book[new_number] = new_name
+    print(" ~ تمت الاضافة بنجاح ~ ")
+
+# استدعاء الدالات
+phone_number = input("ابحث عن رقم الهاتف -> ")
+name = find_name_by_number(phone_number)
+if name:
+    print(f"هذا الاسم مرتبط بهذا الرقم {phone_number} -> {name}")
+else:
+    print("نعتذر رقم الذي طلبتها غير موجود")
+
+name = input("ابحث بالاسم ->")
+number = find_number_by_name(name)
+if number:
+    print(f"هذا الرقم مرتبط بهذا الاسم {name} -> {number}")
+else:
+    print("نعتذر ان الاسم الذي تبحث عنه غير موجود")
+
+add_new_contact()
